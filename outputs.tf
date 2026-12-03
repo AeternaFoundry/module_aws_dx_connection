@@ -50,9 +50,29 @@ output "dx_connections_port_encryption_status" {
   description = "Map of port_encryption_status values across all dx_connections, keyed the same as var.dx_connections"
   value       = { for k, v in aws_dx_connection.dx_connections : k => v.port_encryption_status if v.port_encryption_status != null && length(v.port_encryption_status) > 0 }
 }
+output "dx_connections_prefix_pool_size_ipv4" {
+  description = "Map of prefix_pool_size_ipv4 values across all dx_connections, keyed the same as var.dx_connections"
+  value       = { for k, v in aws_dx_connection.dx_connections : k => v.prefix_pool_size_ipv4 if v.prefix_pool_size_ipv4 != null }
+}
+output "dx_connections_prefix_pool_size_ipv6" {
+  description = "Map of prefix_pool_size_ipv6 values across all dx_connections, keyed the same as var.dx_connections"
+  value       = { for k, v in aws_dx_connection.dx_connections : k => v.prefix_pool_size_ipv6 if v.prefix_pool_size_ipv6 != null }
+}
+output "dx_connections_prefix_pool_unallocated_count_ipv4" {
+  description = "Map of prefix_pool_unallocated_count_ipv4 values across all dx_connections, keyed the same as var.dx_connections"
+  value       = { for k, v in aws_dx_connection.dx_connections : k => v.prefix_pool_unallocated_count_ipv4 if v.prefix_pool_unallocated_count_ipv4 != null }
+}
+output "dx_connections_prefix_pool_unallocated_count_ipv6" {
+  description = "Map of prefix_pool_unallocated_count_ipv6 values across all dx_connections, keyed the same as var.dx_connections"
+  value       = { for k, v in aws_dx_connection.dx_connections : k => v.prefix_pool_unallocated_count_ipv6 if v.prefix_pool_unallocated_count_ipv6 != null }
+}
 output "dx_connections_provider_name" {
   description = "Map of provider_name values across all dx_connections, keyed the same as var.dx_connections"
   value       = { for k, v in aws_dx_connection.dx_connections : k => v.provider_name if v.provider_name != null && length(v.provider_name) > 0 }
+}
+output "dx_connections_rate_limiter_status" {
+  description = "Map of rate_limiter_status values across all dx_connections, keyed the same as var.dx_connections"
+  value       = { for k, v in aws_dx_connection.dx_connections : k => v.rate_limiter_status if v.rate_limiter_status != null && length(v.rate_limiter_status) > 0 }
 }
 output "dx_connections_region" {
   description = "Map of region values across all dx_connections, keyed the same as var.dx_connections"
