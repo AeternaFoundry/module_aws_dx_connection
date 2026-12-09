@@ -30,11 +30,18 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.dx_connections : (
+        contains(["1Gbps", "2Gbps", "5Gbps", "10Gbps", "25Gbps", "100Gbps", "400Gbps", "50Mbps", "100Mbps", "200Mbps", "300Mbps", "400Mbps", "500Mbps"], v.bandwidth)
+      )
+    ])
+    error_message = "must be one of: \"1Gbps\", \"2Gbps\", \"5Gbps\", \"10Gbps\", \"25Gbps\", \"100Gbps\", \"400Gbps\", \"50Mbps\", \"100Mbps\", \"200Mbps\", \"300Mbps\", \"400Mbps\", \"500Mbps\""
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.dx_connections : (
         v.encryption_mode == null || (contains(["no_encrypt", "should_encrypt", "must_encrypt"], v.encryption_mode))
       )
     ])
-    error_message = "must be one of: no_encrypt, should_encrypt, must_encrypt"
+    error_message = "must be one of: \"no_encrypt\", \"should_encrypt\", \"must_encrypt\""
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
